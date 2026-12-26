@@ -1,4 +1,4 @@
-# Стартовый сценарий бота official test.
+﻿# Стартовый сценарий бота official test.
 # Папка называется start, а триггер задан через option — на Windows нельзя
 # создать папку с именем "/start".
 
@@ -15,6 +15,22 @@ lib_
         type(goto)
         scene("Привет")
     }
+    button("info")_
+    {
+        name("Подробнее")
+        type(description)
+        описание("Показать подробности?")
+        confirm("Да, показать")
+        cancel("Отмена")
+        scene("/info")
+    }
+    button("pay")_
+    {
+        name("Оплатить")
+        type(donate)
+        amount(10)
+        описание("Поблагодарить автора")
+    }
     button("disk")_
     {
         name("Перейти")
@@ -30,4 +46,4 @@ if last != "" {
 }
 
 send "Привет, {visitor}! Это бот official test на движке AnyWay."
-send_file "assets/hello.txt" with button("hello"), button("disk")
+send_file "assets/hello.txt" with button("hello"), button("info"), button("pay"), button("disk")

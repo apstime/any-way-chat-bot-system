@@ -1,0 +1,8 @@
+# Сценарий «/sparks»: начисляет 15 спарков пользователю.
+# В ответе появляется действие sparks и notify для создателя (creator.txt).
+
+option trigger = "/sparks"
+
+set bonus = 15
+sparks bonus
+send "Начислено {bonus} спарков. Проверь свой профиль: «мой профиль»."

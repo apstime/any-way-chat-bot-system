@@ -1,0 +1,15 @@
+# Сценарий «название»: вызывает Python-воркер бота (worker/main.py),
+# который ходит на локальный тестовый сервер (worker/server_demo.py, порт 8765).
+
+option trigger = "название"
+
+set choice = data.name
+if choice == "" {
+    set choice = "друг"
+} else {
+    set choice = "друг " + choice
+}
+
+worker "http://127.0.0.1:8765/ping" -> wres
+send "Воркер (сеть) вернул: {wres}"
+send "Привет, {choice}!"
